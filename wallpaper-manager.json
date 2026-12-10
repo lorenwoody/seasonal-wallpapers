@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "fallback": "fall",
+  "rules": [
+    {
+      "collection": "winter",
+      "start": "01-01",
+      "end": "02-29"
+    },
+    {
+      "collection": "spring",
+      "start": "03-01",
+      "end": "04-30"
+    },
+    {
+      "collection": "summer",
+      "start": "05-01",
+      "end": "08-31"
+    },
+    {
+      "collection": "halloween",
+      "start": "10-01",
+      "end": "10-31"
+    },
+    {
+      "collection": "christmas",
+      "start": "after-thanksgiving",
+      "end": "12-31"
+    }
+  ],
+  "collections": {
+    "fall": {
+      "name": "Fall"
+    },
+    "halloween": {
+      "name": "Halloween"
+    },
+    "christmas": {
+      "name": "Christmas",
+      "items": [
+        {
+          "location": "Christmas",
+          "title": "Winter Christmas Forest",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/7239\/winter-christmas-forest.1920x1080.mp4"
+        },
+        {
+          "location": "Shirakawa-go, Japan",
+          "title": "A snowy village street",
+          "author": "雷太 — CC BY 2.0",
+          "url_img": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/4\/45\/Shirakawa_in_winter%3B_Gifu_Prefecture%3B_February_2018_%2803%29.jpg",
+          "source": "https:\/\/commons.wikimedia.org\/wiki\/File:Shirakawa_in_winter;_Gifu_Prefecture;_February_2018_(03).jpg",
+          "source_title": "Shirakawa in winter; Gifu Prefecture; February 2018 (03).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https:\/\/creativecommons.org\/licenses\/by\/2.0",
+          "width": 5822,
+          "height": 3881
+        },
+        {
+          "location": "Christmas",
+          "title": "Festive Snowman",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/8953\/festive-snowman.1920x1080.mp4"
+        },
+        {
+          "location": "Asheville, North Carolina",
+          "title": "Christmas trees and fireplace at Biltmore",
+          "author": "daveynin — CC BY 2.0",
+          "url_img": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/d\/d6\/Biltmore_Christmas_tree_and_fireplace_-_50716240696.jpg",
+          "source": "https:\/\/commons.wikimedia.org\/wiki\/File:Biltmore_Christmas_tree_and_fireplace_-_50716240696.jpg",
+          "source_title": "Biltmore Christmas tree and fireplace - 50716240696.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https:\/\/creativecommons.org\/licenses\/by\/2.0",
+          "width": 4032,
+          "height": 3024
+        },
+        {
+          "location": "Christmas",
+          "title": "Merry Christmas Snowfall Night",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/8976\/merry-christmas-snowfall-night.1920x1080.mp4"
+        },
+        {
+          "location": "Butler Gulch, Colorado",
+          "title": "Snow falling in an evergreen forest",
+          "author": "Grant Lemons grantlemons — CC0",
+          "url_img": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/e\/e4\/Falling_snow_in_a_forest_%28Unsplash%29.jpg",
+          "source": "https:\/\/commons.wikimedia.org\/wiki\/File:Falling_snow_in_a_forest_(Unsplash).jpg",
+          "source_title": "Falling snow in a forest (Unsplash).jpg",
+          "license": "CC0",
+          "license_url": "https:\/\/creativecommons.org\/publicdomain\/zero\/1.0\/deed.en",
+          "width": 5757,
+          "height": 3838
+        },
+        {
+          "location": "Christmas",
+          "title": "Animated Cabin Covered in Snow",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/3981\/cabin-covered-in-snow.1920x1080.mp4"
+        },
+        {
+          "location": "Christmas",
+          "title": "Christmas Night",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/9004\/christmas-night.1920x1080.mp4"
+        },
+        {
+          "location": "Christmas",
+          "title": "Animated Christmas Miracle",
+          "author": "MotionBGS",
+          "url_1080p": "https:\/\/motionbgs.com\/media\/3849\/christmas-miracle.1920x1080.mp4"
+        },
+        {
+          "title": "Snow Scene at Shipka Pass 1",
+          "location": "Wikimedia Commons",
+          "url_img": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/7\/72\/Snow_Scene_at_Shipka_Pass_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "author": "Psy guy",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http:\/\/creativecommons.org\/licenses\/by-sa\/3.0\/",
+          "source": "https:\/\/commons.wikimedia.org\/wiki\/File:Snow_Scene_at_Shipka_Pass_1.JPG"
+        }
+      ]
+    },
+    "winter": {
+      "name": "Winter"
+    },
+    "spring": {
+      "name": "Spring"
+    },
+    "summer": {
+      "name": "Summer"
+    }
+  }
+}
