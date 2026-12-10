@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "fallback": "fall",
+  "rules": [
+    {"collection": "winter", "start": "01-01", "end": "02-29"},
+    {"collection": "spring", "start": "03-01", "end": "04-30"},
+    {"collection": "summer", "start": "05-01", "end": "08-31"},
+    {"collection": "halloween", "start": "10-01", "end": "10-31"},
+    {"collection": "christmas", "start": "after-thanksgiving", "end": "12-31"}
+  ],
+  "collections": {
+    "fall": {"name": "Fall"},
+    "halloween": {"name": "Halloween"},
+    "christmas": {"name": "Christmas"},
+    "winter": {"name": "Winter"},
+    "spring": {"name": "Spring"},
+    "summer": {"name": "Summer"}
+  }
+}

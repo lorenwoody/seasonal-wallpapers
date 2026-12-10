@@ -2,11 +2,25 @@
 
 One existing GitHub Gist supplies the same seasonal wallpaper playlist to all five onn 4K Pro Google TV devices. GitHub Actions selects the season using the current **America/Chicago** date and changes only the contents of the Gist's existing file. The TVs keep their current permanent Raw URL.
 
-**Fall and Christmas contain licensed wallpaper images; the other four seasons still contain temporary examples. Live writes are disabled until you explicitly enable them.** No media is bundled or uploaded.
+**Fall and Christmas contain animated wallpapers and still images. The other four repository playlists contain temporary examples.** The existing workflow opt-in controls live Gist writes. No media is bundled or uploaded.
+
+## Android phone app
+
+The app loads the collections and recurring date rules from the GitHub repository. Search for stock-footage MP4s from Internet Archive, look for Commons media, or search the wallpapers already in your collections. You can also paste a direct MP4/image link or import a public Overflight raw JSON playlist as a new collection.
+
+1. Download the **seasonal-wallpapers-android** artifact from the [Android app workflow](https://github.com/lorenwoody/seasonal-wallpapers/actions/workflows/android-app.yml). Unzip it and install the APK on your Android 8.0 or newer phone.
+2. Open the app and **Pull from GitHub**. It reads `wallpaper-manager.json` and the original seasonal playlists it references. To try a preview branch, select it in **Settings** before pulling. The production schedule reads `main`.
+3. To save, create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to this repository with **Contents: Read and write**. Enter it in the app's **Settings**. The existing `GIST_TOKEN` stays in GitHub Actions and is used only by the scheduled job.
+4. Edit date ranges, reorder rules, assign collections, and choose a fallback. Rules repeat annually and use the first match. **Save to GitHub** commits the schedule and collections together. Changes on the default branch take effect on the next enabled scheduled run. The five TVs keep their existing Overflight URL and refresh on their normal cadence.
+
+Changes stay as a draft on the phone until you save. **Pull from GitHub** can refresh the calendar and playlists. If someone else updated the schedule after your pull, GitHub rejects a stale save and the phone keeps your draft. A collection without a scheduled date can be prepared in advance. The job rejects invalid or placeholder media before making a Gist request.
+
+To build locally, install JDK 17+, Android SDK Platform 35 and Build Tools 35.0.0, set `ANDROID_HOME`, and run `android/build-debug.sh`. The debug APK is written to `android/app/build/local/seasonal-wallpapers-debug.apk`. Reuse the local debug keystore for app updates. CI APKs use an ephemeral debug key, so installing a second CI build may require uninstalling the earlier build. Android Studio can open the `android/` project.
 
 ## Files and season calendar
 
-- `playlists/`: six Overflight JSON playlists. Fall and Christmas use real stills; the other seasons demonstrate a still image and an MP4 with temporary URLs.
+- `playlists/`: the six original Overflight JSON playlists.
+- `wallpaper-manager.json`: editable rules, collection definitions and any app-managed playlist entries.
 - `scripts/update_gist.py`: Python 3.10+ standard library script; uses the system IANA timezone database (available on GitHub's Ubuntu runners).
 - `.github/workflows/seasonal-wallpapers.yml`: validation, daily scheduling, and manual dry runs/overrides.
 - `tests/test_update_gist.py`: offline tests; all GitHub API writes are mocked.
@@ -24,7 +38,7 @@ Thanksgiving is the fourth Thursday of November, calculated for each year. In 20
 
 ## 1. Replace the temporary media
 
-Edit each playlist to contain media you own, have permission to redistribute, or can lawfully link to from its host. The `example.invalid` URLs are deliberately nonworking placeholders. Replace or remove **both** example entries in each season before using that season live. Publishing rejects example URLs; dry runs accept them to validate the templates.
+Use the Android app or edit the original playlist files to add media you own, have permission to redistribute, or can lawfully link to from its host. The `example.invalid` URLs are deliberately nonworking placeholders. Replace or remove **both** example entries in each season before using that season live. Publishing rejects example URLs; dry runs accept them to validate the templates.
 
 The format follows [Overflight's official JSON documentation](https://github.com/spocky/projectivy-plugin-wallpaper-overflight#json-format): a top-level array of objects with `location`, `title`, `author`, and at least one media field:
 
@@ -51,7 +65,7 @@ Do not upload copyrighted DesktopHut MP4s without redistribution rights. Keep or
 
 Fall contains seven stills covering autumn forests, fallen leaves, pumpkins, a hearth, and Thanksgiving. Christmas contains six stills covering snowy villages, Christmas trees, hearths, and falling snow. Each direct Wikimedia Commons JPEG URL was downloaded anonymously, returned HTTP 200 with `image/jpeg`, and decoded successfully at its recorded dimensions (all at least 1920 × 1080). Creator credits, original titles, source pages, and CC0/CC BY/CC BY-SA license links are retained in each entry. These are unmodified originals; follow the recorded license when redistributing or adapting them. Commons supports direct media linking; see its [reuse guidance](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia#Hotlinking). Availability can change; TV playback still needs device verification.
 
-These two playlists currently contain stills only. The relevant Commons video downloads checked during curation offered WebM and MOV, without compatible MP4s. No video placeholder remains in either populated season. Add animated media only after verifying its direct MP4 URL and reuse rights.
+The populated collections also include animated MP4s. Use direct media links for additional animations and retain creator and license details when available.
 
 ## 2. Keep the existing Gist and Raw URL
 

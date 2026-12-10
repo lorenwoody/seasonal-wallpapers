@@ -2,7 +2,7 @@
 """Select an Overflight playlist; write to the existing Gist only with --apply."""
 
 import argparse
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
@@ -12,14 +12,14 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from wallpaper_schedule import LEGACY_COLLECTIONS, collection_for, load_config, thanksgiving
+
 GIST_ID = "6f442483c03f41514f2c43840e30a2fb"
-SEASONS = ("fall", "halloween", "christmas", "winter", "spring", "summer")
-PLAYLIST_DIR = Path(__file__).resolve().parents[1] / "playlists"
-
-
-def thanksgiving(year):
-    first = date(year, 11, 1)
-    return first + timedelta(days=(3 - first.weekday()) % 7 + 21)
+SEASONS = LEGACY_COLLECTIONS
+ROOT = Path(__file__).resolve().parents[1]
+PLAYLIST_DIR = ROOT / "playlists"
+CONFIG_PATH = ROOT / "wallpaper-manager.json"
+VIDEO_FIELDS = ("url_1080p", "url_1080p_hdr", "url_4k", "url_4k_hdr")
 
 
 def season_for(day):
@@ -42,10 +42,10 @@ def validate_playlist(data, allow_examples=False):
     for index, entry in enumerate(data):
         if not isinstance(entry, dict):
             raise ValueError(f"Entry {index}: expected an object")
-        urls = [entry[key] for key in ("url_img", "url_1080p") if key in entry]
+        urls = {key: entry[key] for key in ("url_img", *VIDEO_FIELDS) if key in entry and entry[key] != ""}
         if not urls:
-            raise ValueError(f"Entry {index}: requires url_img or url_1080p")
-        for value in urls:
+            raise ValueError(f"Entry {index}: requires an image or video URL")
+        for key, value in urls.items():
             if not isinstance(value, str):
                 raise ValueError(f"Entry {index}: media URL must be a string")
             parsed = urlsplit(value)
@@ -55,8 +55,8 @@ def validate_playlist(data, allow_examples=False):
             if not allow_examples and (host == "example.invalid" or host.endswith(".invalid")
                                        or host in ("example.com", "example.org", "example.net")):
                 raise ValueError(f"Entry {index}: replace temporary example URLs before publishing")
-        if "url_1080p" in entry and not urlsplit(entry["url_1080p"]).path.lower().endswith(".mp4"):
-            raise ValueError(f"Entry {index}: url_1080p must point directly to an MP4 file")
+            if key in VIDEO_FIELDS and not parsed.path.lower().endswith(".mp4"):
+                raise ValueError(f"Entry {index}: {key} must point directly to an MP4 file")
     return data
 
 
@@ -118,8 +118,15 @@ def main(argv=None):
     if args.apply and args.date:
         parser.error("--date is restricted to dry runs; use --season for a live override")
     today = args.date or datetime.now(ZoneInfo("America/Chicago")).date()
-    season = season_for(today) if args.season == "auto" else args.season
-    playlist = json.loads((PLAYLIST_DIR / f"{season}.json").read_text(encoding="utf-8"))
+    config = load_config(CONFIG_PATH, validate_playlist) if CONFIG_PATH.exists() else None
+    if args.season == "auto":
+        season = collection_for(config, today) if config is not None else season_for(today)
+    else:
+        season = args.season
+    collection = config["collections"].get(season, {}) if config is not None else {}
+    playlist = collection.get("items")
+    if playlist is None:
+        playlist = json.loads((PLAYLIST_DIR / f"{season}.json").read_text(encoding="utf-8"))
     validate_playlist(playlist, allow_examples=not args.apply)
     print(f"Chicago date: {today}; selected season: {season}; entries: {len(playlist)}")
     if not args.apply:
