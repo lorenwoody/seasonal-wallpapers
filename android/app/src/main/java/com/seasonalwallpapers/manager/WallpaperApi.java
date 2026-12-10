@@ -20,6 +20,7 @@ import java.util.Locale;
 final class WallpaperApi {
     static final String REPOSITORY = "https://api.github.com/repos/lorenwoody/seasonal-wallpapers";
     private static final String CONFIG_PATH = "wallpaper-manager.json";
+    static final String USER_AGENT = "SeasonalWallpapersAndroid/1.1 (github.com/lorenwoody/seasonal-wallpapers)";
     private static final int MAX_RESPONSE = 4 * 1024 * 1024;
 
     static final class HttpError extends IOException {
@@ -43,7 +44,7 @@ final class WallpaperApi {
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(12_000);
         connection.setInstanceFollowRedirects(token.isEmpty());
-        connection.setRequestProperty("User-Agent", "SeasonalWallpapersAndroid/1.0 (github.com/lorenwoody/seasonal-wallpapers)");
+        connection.setRequestProperty("User-Agent", USER_AGENT);
         if (address.startsWith(REPOSITORY + "/")) {
             connection.setRequestProperty("Accept", "application/vnd.github+json");
             connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");

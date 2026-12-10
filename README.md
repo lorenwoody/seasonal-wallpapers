@@ -6,7 +6,9 @@ One existing GitHub Gist supplies the same seasonal wallpaper playlist to all fi
 
 ## Android phone app
 
-The app loads the collections and recurring date rules from the GitHub repository. Search for stock-footage MP4s from Internet Archive, look for Commons media, or search the wallpapers already in your collections. You can also paste a direct MP4/image link or import a public Overflight raw JSON playlist as a new collection.
+The app loads the collections and recurring date rules from the GitHub repository. Search DesktopHut and MotionBGS for live wallpapers, Internet Archive for stock footage, Wikimedia Commons for media, or search your collections. You can also paste a direct MP4/image link or import a public Overflight raw JSON playlist as a new collection.
+
+For DesktopHut and MotionBGS, choose a result and tap **Preview** or **Save to collection**. The app checks the public MP4 downloads the wallpaper page advertises, selects the highest available resolution, and shows the dimensions when the source provides them. Wallpaper Engine scene packages and low-resolution site previews are skipped. The collection stores a link to the original MP4 and the source page. Use these sources for your personal wallpaper setup.
 
 1. Download the **seasonal-wallpapers-android** artifact from the [Android app workflow](https://github.com/lorenwoody/seasonal-wallpapers/actions/workflows/android-app.yml). Unzip it and install the APK on your Android 8.0 or newer phone.
 2. Open the app and **Pull from GitHub**. It reads `wallpaper-manager.json` and the original seasonal playlists it references. To try a preview branch, select it in **Settings** before pulling. The production schedule reads `main`.
