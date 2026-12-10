@@ -22,7 +22,7 @@ sed 's/<manifest /<manifest package="com.seasonalwallpapers.manager" /' \
   "$src/app/src/main/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 "$tools/aapt2" link --manifest "$tmp/AndroidManifest.xml" \
   --rename-manifest-package com.seasonalwallpapers.manager -I "$platform" \
-  --min-sdk-version 26 --target-sdk-version 34 --version-code 1 --version-name 1.0 \
+  --min-sdk-version 26 --target-sdk-version 34 --version-code 2 --version-name 1.1 \
   -o "$tmp/unsigned.apk" "$tmp/resources.zip"
 
 mkdir "$tmp/classes" "$tmp/dex"

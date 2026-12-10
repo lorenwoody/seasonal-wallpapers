@@ -53,7 +53,11 @@ public final class MainActivity extends Activity {
     private static final int ERROR = 0xFF9C352D;
     private static final ZoneId CHICAGO = ZoneId.of("America/Chicago");
     private static final String[] TABS = {"Schedule", "Collections", "Search"};
-    private static final String[] SOURCES = {"Internet Archive", "Wikimedia Commons", "Your collections"};
+    private static final String INTERNET_ARCHIVE = "Internet Archive";
+    private static final String COMMONS = "Wikimedia Commons";
+    private static final String COLLECTIONS = "Your collections";
+    private static final String[] SOURCES = {INTERNET_ARCHIVE, COMMONS, WallpaperSites.DESKTOP_HUT,
+            WallpaperSites.MOTION_BGS, COLLECTIONS};
 
     private final ExecutorService workers = Executors.newFixedThreadPool(2);
     private final List<JSONObject> results = new ArrayList<>();
@@ -584,13 +588,15 @@ public final class MainActivity extends Activity {
         body.addView(action("Search wallpapers", true, submit));
 
         if (searched && results.isEmpty()) paragraph("No compatible wallpapers on this page. Try another theme or source.");
-        for (JSONObject item : results) {
+        for (int i = 0; i < results.size(); i++) {
+            int index = i;
+            JSONObject item = results.get(index);
             LinearLayout card = mediaCard(item);
             LinearLayout controls = row();
-            controls.addView(action("Preview", false, () -> preview(item)));
+            controls.addView(action("Preview", false, () -> openSearchResult(index, this::preview)));
             if (schedule != null) {
-                controls.addView(action("Save to collection", false, () ->
-                        chooseCollection("Save to collection", false, id -> addItem(id, item))));
+                controls.addView(action("Save to collection", false, () -> openSearchResult(index,
+                        resolved -> chooseCollection("Save to collection", false, id -> addItem(id, resolved)))));
             }
             card.addView(controls);
             body.addView(card);
@@ -602,8 +608,8 @@ public final class MainActivity extends Activity {
         final String theme = searchText;
         final String next = more ? cursor : "";
         final boolean animated = animatedOnly;
-        final int source = searchSource;
-        if (source == 2) {
+        final String source = SOURCES[searchSource];
+        if (source.equals(COLLECTIONS)) {
             results.clear();
             if (schedule != null) {
                 Set<String> seen = new HashSet<>();
@@ -627,21 +633,47 @@ public final class MainActivity extends Activity {
             render();
             return;
         }
-        run("Searching " + SOURCES[source] + "…",
-                () -> source == 0 ? WallpaperApi.archive(theme, next) : WallpaperApi.commons(theme, animated, next),
+        run("Searching " + source + "…", () -> {
+                    switch (source) {
+                        case INTERNET_ARCHIVE: return WallpaperApi.archive(theme, next);
+                        case COMMONS: return WallpaperApi.commons(theme, animated, next);
+                        default: return WallpaperSites.search(source, theme, next);
+                    }
+                },
                 page -> {
                     results.addAll(page.items);
                     searched = true;
                     hasMore = page.more;
                     cursor = page.cursor;
-                    if (source == 0 && !animated) message = "Internet Archive results are videos.";
+                    if (source.equals(INTERNET_ARCHIVE) && !animated) message = "Internet Archive results are videos.";
                 });
+    }
+
+    private void openSearchResult(int index, Success<JSONObject> action) {
+        JSONObject result = results.get(index);
+        if (result.has(WallpaperSites.RESULT_SITE)) {
+            run("Checking the available MP4 resolutions…", () -> WallpaperSites.resolve(result), resolved -> {
+                results.set(index, resolved);
+                action.run(resolved);
+            });
+            return;
+        }
+        try {
+            action.run(result);
+        } catch (Exception error) {
+            showError(error);
+            render();
+        }
     }
 
     private LinearLayout mediaCard(JSONObject item) {
         LinearLayout card = card(WHITE);
         card.addView(text(SharedSchedule.itemTitle(item), 18, INK, true));
-        String kind = SharedSchedule.video(item).isEmpty() ? "Still image" : "Animated video";
+        boolean animated = item.has(WallpaperSites.RESULT_SITE) || !SharedSchedule.video(item).isEmpty();
+        String kind = animated ? "Animated video" : "Still image";
+        int width = item.optInt("width");
+        int height = item.optInt("height");
+        if (animated && width > 0 && height > 0) kind += "  ·  " + width + " × " + height;
         String origin = item.optString("location").trim();
         String credit = item.optString("author").trim();
         if (SharedSchedule.placeholder(item)) kind = "Sample link";
